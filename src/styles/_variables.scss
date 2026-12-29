@@ -1,0 +1,156 @@
+$blue-ice: #dce2f4;
+$blue-frost: #c6d3ee;
+$blue-sky: #b0c2e6;
+$blue-cornflower: #9ab1de;
+$blue-periwinkle: #85a0d5;
+$blue-denim: #718fc9;
+$blue-steel: #5f7eb9;
+
+$pink-blush: #fce1e7;
+$pink-pastel: #fbbcd0;
+$pink-candy: #fba8c1;
+$pink-flamingo: #fc87a6;
+$pink-rose: #f66286;
+
+$gray-black: #050505;
+$gray-onyx: #1c1c1c;
+$gray-charcoal: #333333;
+$gray-slate: #6b6b6b;
+$gray-silver: #c4c4c4;
+$gray-white: #ffffff;
+
+@keyframes jelly {
+    0% {
+        border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+    }
+
+    5% {
+        border-radius: 54% 46% 52% 48% / 53% 51% 49% 47%;
+    }
+
+    10% {
+        border-radius: 59% 41% 55% 45% / 57% 53% 47% 43%;
+    }
+
+    15% {
+        border-radius: 63% 37% 58% 42% / 60% 56% 44% 40%;
+    }
+
+    20% {
+        border-radius: 65% 35% 60% 40% / 62% 58% 42% 38%;
+    }
+
+    25% {
+        border-radius: 62% 38% 64% 36% / 58% 62% 38% 42%;
+    }
+
+    30% {
+        border-radius: 57% 43% 67% 33% / 52% 65% 35% 48%;
+    }
+
+    35% {
+        border-radius: 51% 49% 68% 32% / 46% 66% 34% 54%;
+    }
+
+    40% {
+        border-radius: 45% 55% 65% 35% / 41% 63% 37% 59%;
+    }
+
+    45% {
+        border-radius: 40% 60% 60% 40% / 38% 58% 42% 62%;
+    }
+
+    50% {
+        border-radius: 36% 64% 54% 46% / 36% 52% 48% 64%;
+    }
+
+    55% {
+        border-radius: 35% 65% 47% 53% / 38% 46% 54% 62%;
+    }
+
+    60% {
+        border-radius: 37% 63% 41% 59% / 42% 40% 60% 58%;
+    }
+
+    65% {
+        border-radius: 41% 59% 37% 63% / 47% 37% 63% 53%;
+    }
+
+    70% {
+        border-radius: 46% 54% 36% 64% / 53% 36% 64% 47%;
+    }
+
+    75% {
+        border-radius: 51% 49% 39% 61% / 58% 39% 61% 42%;
+    }
+
+    80% {
+        border-radius: 55% 45% 43% 57% / 61% 43% 57% 39%;
+    }
+
+    85% {
+        border-radius: 56% 44% 47% 53% / 60% 47% 53% 40%;
+    }
+
+    90% {
+        border-radius: 54% 46% 49% 51% / 56% 49% 51% 44%;
+    }
+
+    95% {
+        border-radius: 52% 48% 50% 50% / 53% 50% 50% 47%;
+    }
+
+    100% {
+        border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+    }
+}
+
+@keyframes ring-breathe {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.03);
+    }
+}
+
+@keyframes dot-wave {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: translateY(2px);
+    }
+
+    40%,
+    60% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartbeat {
+    0% {
+        transform: scale(1);
+    }
+
+    14% {
+        transform: scale(1.09); // Первый мягкий удар
+    }
+
+    28% {
+        transform: scale(1.02);
+    }
+
+    42% {
+        transform: scale(1.11); // Второй удар чуть сильнее
+    }
+
+    70%,
+    100% {
+        transform: scale(1);
+    }
+}
