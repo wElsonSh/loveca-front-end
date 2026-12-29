@@ -14,6 +14,19 @@
         background-color: $blue-sky; // Инвертировано: актив теперь голубой
     }
 
+    &.waiting {
+        .touch_button {
+            .status_text {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+
+            .touch_ring {
+                inset: -6px;
+            }
+        }
+    }
+
     &.hugging,
     &.hugging:has(.touch_button:active) {
         background-color: #c084fc;
@@ -30,6 +43,8 @@
 
             .status_text {
                 color: #3b0764;
+                opacity: 1;
+                transform: translate(-50%, 0);
             }
 
             .touch_ring {
@@ -77,9 +92,9 @@
             pointer-events: none;
 
             font-size: 2.4vh;
-            color: #033969; // Перекрасили всплывающий текст под голубой фон активного состояния
+            color: #974768; // Контрастный тёмно-розовый для дефолтного фона $pink-candy при ожидании
             opacity: 0;
-            transition: opacity 1s ease, transform 0.35s ease;
+            transition: opacity 1s ease, transform 0.35s ease, color 0.45s ease;
 
             .dot {
                 display: inline-block;
@@ -128,6 +143,7 @@
             color: #033969; // Инвертировано: актив тёмно-синий
 
             .status_text {
+                color: #033969; // Перекрашиваем всплывающий текст под голубой фон активного состояния
                 opacity: 1;
                 transform: translate(-50%, 0);
             }

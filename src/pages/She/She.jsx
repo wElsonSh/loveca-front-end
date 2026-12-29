@@ -7,7 +7,7 @@ export function She() {
         hePressed: false,
         shePressed: false,
     });
-
+    const isPartnerWaiting = touchState.hePressed && !touchState.shePressed;
     const buttonRef = useRef(null);
     const ringRef = useRef(null);
     const rafRef = useRef(null);
@@ -83,18 +83,29 @@ export function She() {
     };
 
     return (
-        <div className={`${styles.main} ${isHugging ? styles.hugging : ''}`}>
+        <div
+            className={`${styles.main} ${isHugging ? styles.hugging : ''} ${isPartnerWaiting ? styles.waiting : ''
+                }`}
+        >
             <button
                 ref={buttonRef}
                 type="button"
                 className={styles.touch_button}
                 onPointerDown={handlePressStart}
                 onPointerUp={handlePressEnd}
+                onPointerLeave={handlePressEnd}
                 onPointerCancel={handlePressEnd}
             >
                 <span className={styles.status_text}>
                     {isHugging ? (
-                        'Обнимаю тебя солнце) ❤️'
+                        'Обнимаю тебя, солнце) ❤️'
+                    ) : isPartnerWaiting ? (
+                        <>
+                            тебя хотят обнять
+                            <span className={styles.dot}>.</span>
+                            <span className={styles.dot}>.</span>
+                            <span className={styles.dot}>.</span>
+                        </>
                     ) : (
                         <>
                             уже бегу обнимать

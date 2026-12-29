@@ -14,6 +14,7 @@ export function He() {
     const isPressingRef = useRef(false); // Защита от двойных срабатываний
 
     const isHugging = touchState.hePressed && touchState.shePressed;
+    const isPartnerWaiting = touchState.shePressed && !touchState.hePressed;
 
     useEffect(() => {
         const handleStateUpdate = (newState) => {
@@ -84,19 +85,29 @@ export function He() {
     };
 
     return (
-        <div className={`${styles.main} ${isHugging ? styles.hugging : ''}`}>
+        <div
+            className={`${styles.main} ${isHugging ? styles.hugging : ''} ${isPartnerWaiting ? styles.waiting : ''
+                }`}
+        >
             <button
                 ref={buttonRef}
                 type="button"
                 className={styles.touch_button}
                 onPointerDown={handlePressStart}
                 onPointerUp={handlePressEnd}
+                onPointerLeave={handlePressEnd}
                 onPointerCancel={handlePressEnd}
-            // onPointerLeave больше не нужен благодаря setPointerCapture
             >
                 <span className={styles.status_text}>
                     {isHugging ? (
-                        'Обнимаю тебя зайчик ❤️'
+                        'Обнимаю тебя, зайчик ❤️'
+                    ) : isPartnerWaiting ? (
+                        <>
+                            тебя хотят обнять
+                            <span className={styles.dot}>.</span>
+                            <span className={styles.dot}>.</span>
+                            <span className={styles.dot}>.</span>
+                        </>
                     ) : (
                         <>
                             уже бегу обнимать
